@@ -25,7 +25,7 @@ class HelicopterEnv(Env):
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
-        self.game.reset()
+        self.game.reset(seed=seed)
         observation = self.__get_obs()
         info = self.__get_info()
         return observation, info

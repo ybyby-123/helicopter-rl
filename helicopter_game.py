@@ -76,10 +76,15 @@ class HelicopterGame:
 
     RESET_SPEED_ON_THRUST = True  # If the speed is downward, reset to 0 when thrusting
 
-    def __init__(self, render_mode: Literal["human", "rgb_array"] = "human"):
+    def __init__(
+        self,
+        render_mode: Literal["human", "rgb_array"] = "human",
+        seed: int | None = None,
+    ):
         self.render_mode = render_mode
         self.screen = None
         self.clock = None
+        self.rng = random.Random(seed)
 
         if not pygame.get_init():
             pygame.init()
@@ -149,7 +154,10 @@ class HelicopterGame:
             self.screen.blit(scaled, (0, 0))
             pygame.display.flip()
 
-    def reset(self):
+    def reset(self, seed: int | None = None):
+        if seed is not None:
+            self.rng.seed(seed)
+
         self.game_over = False
         self.action = 0  # 0: do nothing, 1: move up
 
@@ -412,9 +420,12 @@ class HelicopterGame:
             self.tunnel.append(
                 pygame.Vector2(
                     self.tunnel[-1].x
-                    + random.randint(self.TUNNEL_SEGMENT_MIN, self.TUNNEL_SEGMENT_MAX),
+                    + self.rng.randint(
+                        self.TUNNEL_SEGMENT_MIN,
+                        self.TUNNEL_SEGMENT_MAX,
+                    ),
                     self.HEIGHT * 0.5
-                    + random.randint(
+                    + self.rng.randint(
                         -self.TUNNEL_CENTER_OFFSET_MAX, self.TUNNEL_CENTER_OFFSET_MAX
                     ),
                 )

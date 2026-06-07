@@ -1,4 +1,25 @@
+# Python
 __pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Editor/OS files
 .vscode/
-*.json
+.idea/
+.DS_Store
+
+# Training outputs and logs
 tmp/
+tmp_quantum*/
+runs/
+*.monitor.csv
+events.out.tfevents.*
+
+# Optional generated media/results
+*.mp4
+results_colab/
